@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -21,21 +21,50 @@ h2{font-size:28px;margin-bottom:14px}
 a{color:inherit}svg{display:block}
 :focus-visible{outline:3px solid var(--marino);outline-offset:3px}
 
-/* Panel oro: cabecera en el móvil, columna fija en el ordenador */
-.panel{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;background:var(--casa);color:#fff;padding:max(14px,env(safe-area-inset-top)) 18px 10px}
-.logo img{width:84px}
-.panel h1{font-size:30px;margin-top:16px}
-.panel h1{grid-column:1/-1}
-.panel .til,.panel .ig{display:none}
-.ola{display:block;width:100%;height:30px;fill:var(--casa);margin-top:-1px}
+/* Panel verde: cabecera en el móvil, columna fija en el ordenador. Las aves se apoyan siempre en su borde de abajo */
+.panel{display:grid;grid-template-columns:1fr clamp(138px,42vw,190px);align-items:end;column-gap:14px;background:var(--casa);color:#fff;padding:max(14px,env(safe-area-inset-top)) 18px 0}
+.panel h1{font-size:31px;padding-bottom:16px}
+.aves{display:block;width:100%;height:auto}
+.panel .letras,.panel .ig{display:none}
+.pais{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pais p{flex:1 0 100%;font-weight:700;font-size:17px;line-height:1.25;text-wrap:balance}
+.pais button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 14px;font:700 16px Archivo,sans-serif;color:#fff;background:none;border:2px solid rgba(255,255,255,.6);border-radius:99px;cursor:pointer}
+.pais svg{width:27px;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.75)}
+.pais [aria-pressed=true]{background:#fff;color:var(--casa);border-color:#fff}
+.pais [aria-pressed=true] svg{box-shadow:none}
+/* Sale el animal del país elegido y saluda; el otro se agacha y mira. Sin JavaScript están los dos quietos, como en el logo */
+#aves{overflow:visible;clip-path:inset(-60px -20px 0);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#aves *{transform-box:fill-box}
+.ave{transform-origin:50% 100%;transition:transform .35s ease-in}
+.balao{opacity:0}.balao text{font:800 92px Archivo,sans-serif;font-stretch:80%;fill:var(--casa);text-anchor:middle}
+.balao[data-ave=pt]{transform-origin:0 100%}.balao[data-ave=br]{transform-origin:100% 100%}
+.ave .bico{transform-origin:0 50%}[data-ave=br] .bico{transform-origin:100% 40%}
+.crista{transform-origin:50% 100%}.papo{transform-origin:50% 0}.olho{transform-origin:50% 50%}
+.pupila{transition:transform .3s .3s}
+#aves[data-pais=pt] .ave[data-ave=br],#aves[data-pais=br] .ave[data-ave=pt]{transform:translateY(235px)}
+#aves[data-pais=pt] .ave[data-ave=br] .pupila{transform:translate(-4px,-14px)}
+#aves[data-pais=br] .ave[data-ave=pt] .pupila{transform:translate(4px,-14px)}
+#aves[data-pais=pt] .balao[data-ave=pt],#aves[data-pais=br] .balao[data-ave=br]{opacity:1;animation:balao .4s .55s cubic-bezier(.3,1.7,.5,1) backwards}
+#aves[data-pais=pt] .ave[data-ave=pt],#aves[data-pais=br] .ave[data-ave=br]{animation:salta .95s cubic-bezier(.3,.6,.4,1) backwards}
+#aves[data-pais=pt] .ave[data-ave=pt] .bico{animation:canta .26s .6s 4}
+#aves[data-pais=br] .ave[data-ave=br] .bico{animation:estala .2s .6s 5}
+#aves[data-pais=pt] .crista,#aves[data-pais=pt] .papo{animation:abana .3s .45s 4}
+#aves[data-pais=pt] .ave[data-ave=pt] .olho,#aves[data-pais=br] .ave[data-ave=br] .olho{animation:pisca .22s 1.9s 2}
+@keyframes salta{0%{transform:translateY(540px) scale(.9,1.1)}42%{transform:translateY(-75px) scale(.94,1.05) rotate(-3deg)}62%{transform:translateY(20px) scale(1.07,.93) rotate(2deg)}80%{transform:translateY(-16px) scale(.98,1.02)}100%{transform:none}}
+@keyframes balao{from{opacity:0;transform:scale(.2)}}
+@keyframes canta{50%{transform:scale(1.12,1.75)}}
+@keyframes estala{50%{transform:rotate(13deg)}}
+@keyframes abana{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes pisca{50%{transform:scaleY(.08)}}
+.panel :focus-visible{outline-color:var(--oro)}
 
-main{padding:10px 18px calc(108px + env(safe-area-inset-bottom))}
+main{padding:26px 18px calc(108px + env(safe-area-inset-bottom))}
 section{margin-bottom:38px}
 .grid{display:grid;gap:8px}
 .grid a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;height:100%;padding:14px 18px;border-radius:var(--r);background:var(--c);color:#fff;text-decoration:none;font-weight:700;font-size:18px;line-height:1.22;transition:background .15s}
 .grid a::after,.aviso h3 a::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--f) center/contain no-repeat;mask:var(--f) center/contain no-repeat;transition:transform .15s}
 :root{--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 15L15 3M5 3h10v10' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E")}
-.pt{--c:var(--casa);--h:color-mix(in srgb,var(--casa) 82%,#000)}.be{--c:var(--marino);--h:#1D3A66}
+.pt{--s:color-mix(in srgb,var(--casa) 11%,#fff);--sh:color-mix(in srgb,var(--casa) 20%,#fff);--c:var(--casa);--h:color-mix(in srgb,var(--casa) 82%,#000)}.be{--c:var(--marino);--h:#1D3A66}
 
 .avisos{display:grid;gap:8px}
 .aviso{position:relative;display:flex;flex-direction:column;background:var(--c);color:#fff;border-radius:var(--r);padding:18px;transition:background .15s}
@@ -73,78 +102,110 @@ time{white-space:nowrap}
 .sos h2{margin:0;font-size:24px}
 .num{display:block;width:max-content;font-weight:800;font-stretch:78%;font-size:clamp(30px,9.4vw,52px);line-height:1.1;letter-spacing:-.02em;text-decoration:none}
 .sos p{margin-top:6px;max-width:56ch}
-.sos h3{margin:18px 0 0;font-size:17px;font-weight:700}
-.til{background:url(marca/aves.svg) left bottom/contain no-repeat}
-.invita .til{width:190px;height:111px;margin:0 0 0 -4px}
+.sos h3{margin:0;font-size:17px;font-weight:700}
+.tel{display:flex;flex-direction:column;gap:18px;margin:14px 0 12px}
+/* El trámite más buscado va en color fuerte y a todo el ancho; los demás, suaves */
+.pt li:not(:first-child) a{--c:var(--s);--h:var(--sh);color:var(--casa)}
+.invita{overflow:hidden;padding-bottom:0!important}
+.invita .aves{width:190px;margin:22px 0 0 auto}
 
 .ig{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:99px;background:var(--marino);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:background .15s}
-.invita{background:var(--marino);color:#fff;border-radius:var(--r);padding:22px 18px}
+.invita{background:var(--casa);color:#fff;border-radius:var(--r);padding:22px 18px}
 .invita h2{margin-bottom:18px}
 .invita .ig{background:var(--oro);color:var(--marino)}
 .fijo{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 rgba(15,35,65,.14)}
 .fijo .ig{display:flex}
 footer{font-size:15px;max-width:62ch}
 
-@media(hover:hover){.grid a:hover,.aviso:hover{background:var(--h)}.grid a:hover::after,.aviso:hover h3 a::before{transform:translate(3px,-3px)}.panel .ig:hover{background:#1D3A66}.invita .ig:hover{background:#F0C65C}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(hover:hover){.grid a:hover,.aviso:hover{background:var(--h)}.grid a:hover::after,.aviso:hover h3 a::before{transform:translate(3px,-3px)}.panel .ig:hover,.invita .ig:hover{background:#FFDC5E}.pais button:hover{border-color:#fff}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
-@media(min-width:620px){.grid,.avisos{grid-template-columns:1fr 1fr}.aviso:only-child{grid-column:1/-1}main{padding-left:28px;padding-right:28px}.panel{padding-left:28px;padding-right:28px}.grid li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:620px){.grid,.avisos{grid-template-columns:1fr 1fr}.aviso:only-child{grid-column:1/-1}main{padding-left:28px;padding-right:28px}.pt li:first-child{grid-column:1/-1}.tel{flex-direction:row;flex-wrap:wrap;column-gap:44px}.panel{padding-left:28px;padding-right:28px}.be li:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:960px){
   body{display:grid;grid-template-columns:clamp(348px,26.5vw,480px) 1fr}
-  .ola,.fijo{display:none}
-  .panel{position:sticky;top:0;height:100vh;padding:clamp(24px,4vh,44px) clamp(28px,2.5vw,48px);display:flex;flex-direction:column;align-items:flex-start;overflow-y:auto}
-  .logo img{width:112px}
-  .panel .til{display:block;width:100%;height:clamp(64px,12vh,120px);margin-top:auto;flex:none}
-  .panel h1{font-size:clamp(44px,min(4.1vw,10vh),74px);line-height:.98;margin-top:clamp(14px,3vh,34px)}
-  .panel .ig{display:inline-flex;margin-top:clamp(14px,3vh,28px)}
+  .fijo{display:none}
+  .panel{position:sticky;top:0;height:100vh;padding:clamp(24px,4vh,44px) clamp(28px,2.5vw,48px) 0;display:flex;flex-direction:column;align-items:flex-start;overflow-y:auto}
+  .panel .letras{display:block;width:104px;aspect-ratio:1648/932;flex:none;background:currentColor;-webkit-mask:url(marca/letras.svg) center/contain no-repeat;mask:url(marca/letras.svg) center/contain no-repeat}
+  .panel h1{font-size:clamp(40px,min(4vw,9vh),70px);line-height:.98;margin-top:clamp(18px,5vh,52px);padding:0}
+  .panel .ig{display:inline-flex;margin-top:clamp(14px,3vh,28px);background:var(--oro);color:var(--marino)}
+  .pais{order:1;align-self:stretch;margin:clamp(16px,3vh,28px) 0}
+  .panel .aves{order:2;margin-top:auto;flex:none;width:min(100%,52vh)}
   main{padding:clamp(24px,4vh,44px) clamp(28px,4vw,72px) 48px;max-width:1240px}
   h2{font-size:32px}.aviso{min-height:190px}.aviso h3{font-size:28px}
   .grid a{min-height:84px}
   .sos,.invita{padding:26px 28px}
+  .invita{display:grid;grid-template-columns:1fr 230px;column-gap:28px}.invita .ig{justify-self:start;align-self:start;margin-bottom:26px}.invita .aves{grid-area:1/2/3;width:100%;margin:0;align-self:end}
 }
-.suave{--c:color-mix(in srgb,var(--casa) 10%,#fff);--h:color-mix(in srgb,var(--casa) 18%,#fff)}.suave a{color:var(--casa)}
 </style>
 </head>
 <body>
 <header class="panel">
-<span class="logo"><img src="marca/simbolo.svg" alt="bxl" width="84"></span>
-<div class="til" aria-hidden="true"></div>
+<span class="letras" role="img" aria-label="bxl"></span>
+<div class="pais" role="group" aria-labelledby="indique" hidden>
+<p id="indique">Indique o seu país para ver os links relevantes</p>
+<button type="button" value="pt"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#046A38" d="M0 0H60V40H0"/><path fill="#DA291C" d="M24 0H60V40H24"/></svg>Portugal</button>
+<button type="button" value="br"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#009739" d="M0 0H60V40H0"/><path fill="#FEDD00" d="M30 4L55 20L30 36L5 20"/><circle cx="30" cy="20" r="8.6" fill="#012169"/></svg>Brasil</button>
+</div>
 <h1>Bruxelas em português</h1>
 <a class="ig" hidden>Seguir no Instagram</a>
+<!-- El mismo dibujo que marca/aves.svg, por piezas para poder moverlo. Si cambia el logo, hay que cambiarlo también aquí -->
+<svg class="aves" id="aves" viewBox="104 209 872 511" aria-hidden="true">
+<g transform="translate(-6 58)"><g class="ave" data-ave="pt">
+<g class="crista" fill="#D3202E"><circle cx="196" cy="262" r="54"/><circle cx="276" cy="216" r="64"/><circle cx="362" cy="250" r="54"/></g>
+<path fill="#16181D" d="M110 1000V400A158 158 0 0 1 426 400V1000Z"/>
+<path class="bico" fill="#FFCC1F" d="M418 348L528 408L418 468Z"/>
+<path class="papo" fill="#D3202E" d="M352 476A42 42 0 0 1 436 476V540A42 42 0 0 1 352 540Z"/>
+<g class="olho"><circle cx="330" cy="382" r="40" fill="#fff"/><circle class="pupila" cx="340" cy="382" r="20" fill="#16181D"/></g>
+</g></g>
+<g transform="translate(6 58)"><g class="ave" data-ave="br">
+<path fill="#16181D" d="M654 1000V400A158 158 0 0 1 970 400V1000Z"/>
+<path fill="#fff" d="M654 1000V428H736A104 104 0 0 1 840 532V1000Z"/>
+<clipPath id="pico"><path d="M700 292H640C536 292 502 378 520 512C556 446 610 432 700 432Z"/></clipPath>
+<g class="bico" clip-path="url(#pico)"><path fill="#F58A1F" d="M500 280H700V520H500Z"/><path fill="#16181D" d="M500 372L584 456L500 540Z"/></g>
+<g class="olho"><circle cx="762" cy="372" r="58" fill="#17357F"/><circle cx="762" cy="372" r="40" fill="#fff"/><circle class="pupila" cx="752" cy="372" r="20" fill="#16181D"/></g>
+</g></g>
+<g class="balao" data-ave="pt"><path fill="#fff" d="M590 214H930A46 46 0 0 1 976 260V334A46 46 0 0 1 930 380H640L556 424L584 376A46 46 0 0 1 544 334V260A46 46 0 0 1 590 214Z"/><text x="760" y="330">Ora viva!</text></g>
+<g class="balao" data-ave="br"><path fill="#fff" d="M176 214H420A46 46 0 0 1 466 260V334A46 46 0 0 1 430 379L486 424L390 380H176A46 46 0 0 1 130 334V260A46 46 0 0 1 176 214Z"/><text x="298" y="330">E aí!</text></g>
+</svg>
 </header>
 <div>
-<svg class="ola" viewBox="0 0 640 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H640V10C582 21 525 27 461 27C358 27 282 6 179 6C115 6 58 11 0 22Z"/></svg>
 <main>
 <details id="noticias" hidden><summary><h2>Notícias do dia</h2><time aria-live="polite"></time></summary><div class="dias" hidden><button id="antes" type="button">Dia anterior</button><button id="despues" type="button">Dia seguinte</button></div><ul></ul></details>
 <section id="posts" hidden><h2>Links das publicações</h2><div class="avisos"></div><button id="more" type="button" hidden>Ver anteriores</button></section>
-<section><h2>Brasil: Consulado-Geral em Bruxelas</h2>
+<section data-pais="pt" lang="pt-PT"><h2>Embaixada e Secção Consular de Portugal</h2>
+<ul class="grid pt">
+<li><a href="https://agendamentos.mne.gov.pt/pt/login">Agendamento de atos consulares</a></li>
+<li><a href="https://portaldascomunidades.mne.gov.pt/pt/servicos-consulares">Serviços consulares</a></li>
+<li><a href="https://bruxelas.embaixadaportugal.mne.gov.pt/pt/seccao-consular/informacao-geral">Horário, morada e contactos</a></li>
+<li><a href="https://www.gov.pt/centro-de-atendimento-consular">Dúvidas: Centro de Atendimento Consular</a></li>
+<li><a href="https://bruxelas.embaixadaportugal.mne.gov.pt/pt/a-embaixada/noticias">Notícias da Embaixada</a></li>
+<li><a href="https://bruxelas.embaixadaportugal.mne.gov.pt/pt/a-embaixada/ensino">Cursos de língua portuguesa</a></li>
+<li><a href="https://bruxelas.embaixadaportugal.mne.gov.pt/pt/seccao-consular/comunidade-portuguesa/movimento-associativo">Associações portuguesas na Bélgica</a></li>
+</ul></section>
+<section data-pais="br" lang="pt-BR"><h2>Consulado-Geral do Brasil em Bruxelas</h2>
 <ul class="grid pt">
 <li><a href="https://ec-bruxelas.itamaraty.gov.br/login">Agendamento no e-consular</a></li>
 <li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/passaportes">Passaportes</a></li>
-<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/registro-civil">Registro civil</a></li>
+<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/registro-civil">Registro civil: nascimento, casamento e óbito</a></li>
+<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/fale-conosco">E-mails de contato, por assunto</a></li>
+<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/assistencia-consular">Assistência consular</a></li>
 <li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/noticias-do-consulado">Notícias do Consulado</a></li>
-<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/fale-conosco">Contactos por assunto</a></li>
-<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/feriados-2025">Feriados</a></li>
-</ul></section>
-<section><h2>Portugal: Embaixada e Secção Consular</h2>
-<ul class="grid pt">
-<li><a href="https://agendamentos.mne.gov.pt/pt/login">Agendamento de atos consulares</a></li>
-<li><a href="https://bruxelas.embaixadaportugal.mne.gov.pt/pt/seccao-consular/informacao-geral">Horário e contactos da Secção Consular</a></li>
-<li><a href="https://portaldascomunidades.mne.gov.pt/pt/servicos-consulares">Serviços consulares</a></li>
-<li><a href="https://bruxelas.embaixadaportugal.mne.gov.pt/pt/a-embaixada/noticias">Notícias da Embaixada</a></li>
+<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/feriados-2025">Feriados em que o Consulado fecha</a></li>
 </ul></section>
 <section class="sos"><h2>Emergência consular</h2>
-<h3>Brasil, plantão consular</h3><a class="num" href="tel:+32478949107">+32 478 94 91 07</a>
-<h3>Portugal, emergência</h3><a class="num" href="tel:+351217929714">+351 217 929 714</a><a class="num" href="tel:+351961706472">+351 961 706 472</a>
-<p>Só para emergências graves, não para marcações nem documentos. Se alguém estiver em perigo, ligue primeiro para o 112.</p></section>
-<section class="invita" hidden><div class="til" aria-hidden="true"></div><h2>Os avisos saem no Instagram, em <span class="conta"></span></h2><a class="ig">Seguir no Instagram</a></section>
+<div class="tel">
+<div data-tel="pt" lang="pt-PT"><h3>Portugal</h3><a class="num" href="tel:+351217929714">+351 217 929 714</a><a class="num" href="tel:+351961706472">+351 961 706 472</a></div>
+<div data-tel="br" lang="pt-BR"><h3>Brasil, plantão consular</h3><a class="num" href="tel:+32478949107">+32 478 94 91 07</a></div>
+</div>
+<p data-br="Só para emergências graves, não para agendamentos nem documentos. Se alguém estiver em perigo, ligue primeiro para o 112.">Só para emergências graves, não para marcações nem documentos. Se alguém estiver em perigo, ligue primeiro para o 112.</p></section>
+<section class="invita" hidden><h2>Os avisos saem no Instagram, em <span class="conta"></span></h2><a class="ig">Seguir no Instagram</a><img class="aves" src="marca/aves.svg" alt="" width="872" height="511" loading="lazy"></section>
 <section><h2>Sites belgas, em francês</h2>
 <ul class="grid be">
-<li><a href="https://www.stib-mivb.be/accueil/voyager/info-trafic">STIB: metro e transportes de Bruxelas</a></li>
+<li><a href="https://www.stib-mivb.be/accueil/voyager/info-trafic" data-br="STIB: metrô, bonde e ônibus">STIB: metro, elétrico e autocarro</a></li>
 <li><a href="https://centredecrise.be/fr">Centro de Crise belga</a></li>
-<li><a href="https://www.be-alert.be/fr/soyez-alerte/soyez-alerte">BE-Alert, avisos de emergência no telefone</a></li>
+<li><a href="https://www.be-alert.be/fr/soyez-alerte/soyez-alerte" data-br="BE-Alert, avisos de emergência no celular">BE-Alert, avisos de emergência no telemóvel</a></li>
 </ul></section>
-<footer><p>Não pertencemos à Embaixada, ao Consulado nem a nenhuma das instituições destes links. Recomenda-se consultar os canais oficiais.</p></footer>
+<footer><p>Não pertencemos à Embaixada, aos consulados nem a nenhuma das instituições destes links. Recomenda-se consultar os canais oficiais.</p></footer>
 </main>
 </div>
 <div class="fijo" hidden><a class="ig">Seguir no Instagram</a></div>
@@ -154,6 +215,38 @@ const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julh
 const LINGUAS = {fr: 'em francês', nl: 'em neerlandês', en: 'em inglês', de: 'em alemão'};
 const fecha = iso => { const [, m, d] = iso.split('-').map(Number); return `${d} de ${MESES[m - 1]}`; };
 const el = (tag, props) => Object.assign(document.createElement(tag), props);
+
+// País elegido: enseña su consulado, pone primero su teléfono de emergencia y cambia las palabras que
+// se dicen distinto en Portugal y en Brasil (data-br). Sin JavaScript se ven los dos consulados.
+const pais = document.querySelector('.pais'), textos = [...document.querySelectorAll('[data-br]')].map(e => [e, e.textContent]);
+const aves = document.getElementById('aves');
+const poner = id => {
+  document.documentElement.lang = id === 'br' ? 'pt-BR' : 'pt-PT';
+  for (const b of pais.querySelectorAll('button')) b.setAttribute('aria-pressed', b.value === id);
+  aves.dataset.pais = id;
+  for (const s of document.querySelectorAll('section[data-pais]')) s.hidden = s.dataset.pais !== id;
+  const tel = document.querySelector(`[data-tel=${id}]`);
+  tel.parentNode.prepend(tel);
+  for (const [e, texto] of textos) e.textContent = id === 'br' ? e.dataset.br : texto;
+};
+// Orden: el del enlace (#pt, #br), el elegido otra vez, el del navegador
+const delEnlace = () => /^#(pt|br)$/.test(location.hash) ? location.hash.slice(1) : '';
+let guardado = '';
+try { guardado = localStorage.getItem('pais') || ''; } catch {}
+if (!/^(pt|br)$/.test(guardado)) guardado = (navigator.languages || []).find(l => /^pt/i.test(l))?.toLowerCase() === 'pt-br' ? 'br' : 'pt';
+poner(delEnlace() || guardado);
+pais.hidden = false;
+pais.onclick = ev => {
+  const b = ev.target.closest('button');
+  if (!b) return;
+  poner(b.value);
+  try { localStorage.setItem('pais', b.value); } catch {}
+  history.replaceState(null, '', '#' + b.value);
+};
+// Al tocar el animal, vuelve a saltar
+aves.onclick = () => { const id = aves.dataset.pais; delete aves.dataset.pais; aves.getBoundingClientRect(); aves.dataset.pais = id; };
+addEventListener('hashchange', () => delEnlace() && poner(delEnlace()));
+
 const leer = archivo => fetch(archivo + '?t=' + Date.now()).then(r => r.ok ? r.json() : null);
 const todos = sel => document.querySelectorAll(sel);
 
