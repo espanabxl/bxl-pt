@@ -1,0 +1,38 @@
+name: Muestra
+
+# Lee las fuentes de verdad y hace tarjetas y textos de ejemplo. No publica nada, no escribe por Telegram
+# y no guarda nada en el repositorio. Las imágenes quedan en la ejecución, en "Artifacts".
+on:
+  workflow_dispatch:
+  push:
+    paths: ["**.py", "sources.json", "resumen.json", "marca.json", "marca/**", ".github/workflows/muestra.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: muestra
+  cancel-in-progress: true
+
+jobs:
+  muestra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt && python -m playwright install --with-deps chromium
+      - run: python muestra.py
+        env:
+          DEEPL_KEY: ${{ secrets.DEEPL_KEY }}   # sin ella, los avisos se traducen con MyMemory y no hay resumen
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: muestra
+          path: muestra/
+          retention-days: 7

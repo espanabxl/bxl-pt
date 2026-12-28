@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Avisos em português em Bruxelas</title>
+<meta name="theme-color" content="#0B7A45">
+<link rel="icon" href="marca/icono.svg">
+<meta name="description" content="Sites oficiais e notícias para portugueses e brasileiros na Bélgica.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="archivo.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;font-display:swap;src:url(archivo.woff2) format("woff2")}
+:root{color-scheme:light;--oro:#FFCC1F;--casa:#0B7A45;--marino:#0F2341;--r:14px}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--marino);font:500 16px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
+h1,h2{font-weight:800;font-stretch:80%;letter-spacing:-.012em;line-height:1.04;text-wrap:balance}
+h2{font-size:28px;margin-bottom:14px}
+a{color:inherit}svg{display:block}
+:focus-visible{outline:3px solid var(--marino);outline-offset:3px}
+
+/* Panel oro: cabecera en el móvil, columna fija en el ordenador */
+.panel{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:10px;background:var(--casa);color:#fff;padding:max(14px,env(safe-area-inset-top)) 18px 10px}
+.logo img{width:84px}
+.panel h1{font-size:30px;margin-top:16px}
+.panel h1{grid-column:1/-1}
+.panel .til,.panel .ig{display:none}
+.ola{display:block;width:100%;height:30px;fill:var(--casa);margin-top:-1px}
+
+main{padding:10px 18px calc(108px + env(safe-area-inset-bottom))}
+section{margin-bottom:38px}
+.grid{display:grid;gap:8px}
+.grid a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px;height:100%;padding:14px 18px;border-radius:var(--r);background:var(--c);color:#fff;text-decoration:none;font-weight:700;font-size:18px;line-height:1.22;transition:background .15s}
+.grid a::after,.aviso h3 a::before{content:"";flex:none;width:18px;height:18px;background:currentColor;-webkit-mask:var(--f) center/contain no-repeat;mask:var(--f) center/contain no-repeat;transition:transform .15s}
+:root{--f:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 15L15 3M5 3h10v10' fill='none' stroke='%23000' stroke-width='2.6'/%3E%3C/svg%3E")}
+.pt{--c:var(--casa);--h:color-mix(in srgb,var(--casa) 82%,#000)}.be{--c:var(--marino);--h:#1D3A66}
+
+.avisos{display:grid;gap:8px}
+.aviso{position:relative;display:flex;flex-direction:column;background:var(--c);color:#fff;border-radius:var(--r);padding:18px;transition:background .15s}
+.aviso h3{margin:0 0 14px;font-weight:800;font-stretch:80%;font-size:25px;line-height:1.08;letter-spacing:-.008em}
+.aviso h3 a{text-decoration:none;display:block}
+.aviso h3 a::before{float:right;margin:3px 0 8px 14px}
+.aviso h3 a::after{content:"";position:absolute;inset:0;border-radius:var(--r)}
+.aviso p{margin-top:auto;font-size:15px;line-height:1.35}
+time{white-space:nowrap}
+.aviso .at{position:relative;z-index:1;align-self:flex-start;font-size:15px;font-weight:700;text-underline-offset:3px;padding:8px 0;margin-bottom:-8px}
+.aviso :focus-visible{outline-color:var(--oro)}
+#more{font:700 16px Archivo,sans-serif;color:var(--marino);background:none;border:2px solid var(--marino);border-radius:99px;min-height:46px;padding:0 20px;margin-top:12px;cursor:pointer}
+
+/* Noticias del día: cerrado al abrir la página, para que se vean los enlaces */
+#noticias{margin-bottom:28px;background:var(--oro);border-radius:var(--r)}
+#noticias summary{display:flex;flex-wrap:wrap;align-items:center;column-gap:12px;min-height:60px;padding:12px 18px;list-style:none;cursor:pointer;border-radius:var(--r);position:relative;padding-right:52px}
+#noticias summary::-webkit-details-marker{display:none}
+#noticias summary::after{content:"";position:absolute;right:20px;top:50%;width:11px;height:11px;border:solid;border-width:0 3px 3px 0;transform:translateY(-70%) rotate(45deg)}
+#noticias[open] summary::after{transform:translateY(-30%) rotate(225deg)}
+#noticias h2{margin:0;font-size:24px}
+#noticias ul{margin:0 6px 6px;background:#fff;border-radius:9px}
+#noticias li+li{border-top:1px solid rgba(15,35,65,.16)}
+#noticias li a{display:block;padding:14px;text-decoration:none;border-radius:9px}
+#noticias b{display:block;font-weight:800;font-stretch:80%;font-size:21px;line-height:1.12}
+#noticias a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+#noticias li p{margin-top:6px;line-height:1.4;max-width:66ch}
+#noticias small{display:block;margin-top:6px;font-size:15px;font-weight:700;color:var(--marino)}
+#noticias .dias{display:flex;justify-content:space-between;gap:8px;padding:0 6px 8px}
+.dias button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;font:700 15px Archivo,sans-serif;color:#fff;background:var(--marino);border:0;border-radius:99px;cursor:pointer}
+.dias button:disabled{background:none;color:inherit;opacity:.55;cursor:default}
+.dias button::before{content:"";width:8px;height:8px;border:solid;border-width:0 0 2.5px 2.5px;transform:rotate(45deg)}
+.dias #despues{flex-direction:row-reverse}.dias #despues::before{transform:rotate(225deg)}
+
+.sos{background:var(--oro);border-radius:var(--r);padding:20px 18px}
+.sos h2{margin:0;font-size:24px}
+.num{display:block;width:max-content;font-weight:800;font-stretch:78%;font-size:clamp(30px,9.4vw,52px);line-height:1.1;letter-spacing:-.02em;text-decoration:none}
+.sos p{margin-top:6px;max-width:56ch}
+.sos h3{margin:18px 0 0;font-size:17px;font-weight:700}
+.til{background:url(marca/aves.svg) left bottom/contain no-repeat}
+.invita .til{width:190px;height:111px;margin:0 0 0 -4px}
+
+.ig{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:99px;background:var(--marino);color:#fff;font-weight:700;font-size:17px;text-decoration:none;transition:background .15s}
+.invita{background:var(--marino);color:#fff;border-radius:var(--r);padding:22px 18px}
+.invita h2{margin-bottom:18px}
+.invita .ig{background:var(--oro);color:var(--marino)}
+.fijo{position:fixed;z-index:5;left:0;right:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -1px 0 rgba(15,35,65,.14)}
+.fijo .ig{display:flex}
+footer{font-size:15px;max-width:62ch}
+
+@media(hover:hover){.grid a:hover,.aviso:hover{background:var(--h)}.grid a:hover::after,.aviso:hover h3 a::before{transform:translate(3px,-3px)}.panel .ig:hover{background:#1D3A66}.invita .ig:hover{background:#F0C65C}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+@media(min-width:620px){.grid,.avisos{grid-template-columns:1fr 1fr}.aviso:only-child{grid-column:1/-1}main{padding-left:28px;padding-right:28px}.panel{padding-left:28px;padding-right:28px}.grid li:last-child:nth-child(odd){grid-column:1/-1}}
+@media(min-width:960px){
+  body{display:grid;grid-template-columns:clamp(348px,26.5vw,480px) 1fr}
+  .ola,.fijo{display:none}
+  .panel{position:sticky;top:0;height:100vh;padding:clamp(24px,4vh,44px) clamp(28px,2.5vw,48px);display:flex;flex-direction:column;align-items:flex-start;overflow-y:auto}
+  .logo img{width:112px}
+  .panel .til{display:block;width:100%;height:clamp(64px,12vh,120px);margin-top:auto;flex:none}
+  .panel h1{font-size:clamp(44px,min(4.1vw,10vh),74px);line-height:.98;margin-top:clamp(14px,3vh,34px)}
+  .panel .ig{display:inline-flex;margin-top:clamp(14px,3vh,28px)}
+  main{padding:clamp(24px,4vh,44px) clamp(28px,4vw,72px) 48px;max-width:1240px}
+  h2{font-size:32px}.aviso{min-height:190px}.aviso h3{font-size:28px}
+  .grid a{min-height:84px}
+  .sos,.invita{padding:26px 28px}
+}
+.suave{--c:color-mix(in srgb,var(--casa) 10%,#fff);--h:color-mix(in srgb,var(--casa) 18%,#fff)}.suave a{color:var(--casa)}
+</style>
+</head>
+<body>
+<header class="panel">
+<span class="logo"><img src="marca/simbolo.svg" alt="bxl" width="84"></span>
+<div class="til" aria-hidden="true"></div>
+<h1>Avisos em português em Bruxelas</h1>
+<a class="ig" hidden>Seguir no Instagram</a>
+</header>
+<div>
+<svg class="ola" viewBox="0 0 640 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H640V10C582 21 525 27 461 27C358 27 282 6 179 6C115 6 58 11 0 22Z"/></svg>
+<main>
+<details id="noticias" hidden><summary><h2>Notícias do dia</h2><time aria-live="polite"></time></summary><div class="dias" hidden><button id="antes" type="button">Dia anterior</button><button id="despues" type="button">Dia seguinte</button></div><ul></ul></details>
+<section id="posts" hidden><h2>Links das publicações</h2><div class="avisos"></div><button id="more" type="button" hidden>Ver anteriores</button></section>
+<section><h2>Brasil: Consulado-Geral em Bruxelas</h2>
+<ul class="grid pt">
+<li><a href="https://ec-bruxelas.itamaraty.gov.br/login">Agendamento no e-consular</a></li>
+<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/passaportes">Passaportes</a></li>
+<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/registro-civil">Registro civil</a></li>
+<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/noticias-do-consulado">Notícias do Consulado</a></li>
+<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/fale-conosco">Contactos por assunto</a></li>
+<li><a href="https://www.gov.br/mre/pt-br/consulado-bruxelas/feriados-2025">Feriados</a></li>
+</ul></section>
+<section><h2>Portugal: Embaixada e Secção Consular</h2>
+<ul class="grid pt">
+<li><a href="https://agendamentos.mne.gov.pt/pt/login">Agendamento de atos consulares</a></li>
+<li><a href="https://bruxelas.embaixadaportugal.mne.gov.pt/pt/seccao-consular/informacao-geral">Horário e contactos da Secção Consular</a></li>
+<li><a href="https://portaldascomunidades.mne.gov.pt/pt/servicos-consulares">Serviços consulares</a></li>
+<li><a href="https://bruxelas.embaixadaportugal.mne.gov.pt/pt/a-embaixada/noticias">Notícias da Embaixada</a></li>
+</ul></section>
+<section class="sos"><h2>Emergência consular</h2>
+<h3>Brasil, plantão consular</h3><a class="num" href="tel:+32478949107">+32 478 94 91 07</a>
+<h3>Portugal, emergência</h3><a class="num" href="tel:+351217929714">+351 217 929 714</a><a class="num" href="tel:+351961706472">+351 961 706 472</a>
+<p>Só para emergências graves, não para marcações nem documentos. Se alguém estiver em perigo, ligue primeiro para o 112.</p></section>
+<section class="invita" hidden><div class="til" aria-hidden="true"></div><h2>Os avisos saem no Instagram, em <span class="conta"></span></h2><a class="ig">Seguir no Instagram</a></section>
+<section><h2>Sites belgas, em francês</h2>
+<ul class="grid be">
+<li><a href="https://www.stib-mivb.be/accueil/voyager/info-trafic">STIB: metro e transportes de Bruxelas</a></li>
+<li><a href="https://centredecrise.be/fr">Centro de Crise belga</a></li>
+<li><a href="https://www.be-alert.be/fr/soyez-alerte/soyez-alerte">BE-Alert, avisos de emergência no telefone</a></li>
+</ul></section>
+<footer><p>Não pertencemos à Embaixada, ao Consulado nem a nenhuma das instituições destes links. Recomenda-se consultar os canais oficiais.</p></footer>
+</main>
+</div>
+<div class="fijo" hidden><a class="ig">Seguir no Instagram</a></div>
+<script>
+{
+const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+const LINGUAS = {fr: 'em francês', nl: 'em neerlandês', en: 'em inglês', de: 'em alemão'};
+const fecha = iso => { const [, m, d] = iso.split('-').map(Number); return `${d} de ${MESES[m - 1]}`; };
+const el = (tag, props) => Object.assign(document.createElement(tag), props);
+const leer = archivo => fetch(archivo + '?t=' + Date.now()).then(r => r.ok ? r.json() : null);
+const todos = sel => document.querySelectorAll(sel);
+
+// El nombre de la cuenta y los colores salen de marca.json. Sin nombre no aparece nada de Instagram
+const marca = leer('marca.json').catch(() => null).then(m => {
+  if (!m) return '';
+  const raiz = document.documentElement.style;
+  for (const [v, c] of [['--casa', m.color_casa], ['--marino', m.color_belgica], ['--oro', m.color_acento]]) raiz.setProperty(v, c);
+  if (!m.cuenta) return '';
+  document.querySelector('[name=robots]').remove();
+  for (const a of todos('a.ig')) a.href = `https://www.instagram.com/${m.cuenta.slice(1)}/`;
+  for (const s of todos('.conta')) s.textContent = m.cuenta;
+  for (const e of todos('.panel .ig, .invita, .fijo')) e.hidden = false;
+  return m.cuenta;
+});
+
+// El bot escribe noticias.json al publicar el resumen diario, con los últimos 30 días:
+// [{date, news: [{title, text, source, lang, url}]}, ...], del más reciente al más antiguo.
+leer('noticias.json').then(datos => {
+  const vale = x => x.title && /^https?:[/][/]/.test(x.url);
+  const dias = datos.filter(d => /^\d{4}-\d\d-\d\d$/.test(d?.date) && d.news?.some(vale));
+  if (!dias.length) return;
+  const box = document.getElementById('noticias'), ul = box.querySelector('ul'), dia = box.querySelector('time');
+  const antes = document.getElementById('antes'), despues = document.getElementById('despues');
+  let i = 0;
+  const pintar = () => {
+    ul.replaceChildren(...dias[i].news.filter(vale).map(x => {
+      const li = el('li', {}), a = el('a', {href: x.url});
+      a.append(el('b', {textContent: x.title}));
+      if (x.text) a.append(el('p', {textContent: x.text}));
+      a.append(el('small', {textContent: x.source + (LINGUAS[x.lang] ? ', ' + LINGUAS[x.lang] : '')}));
+      li.append(a);
+      return li;
+    }));
+    dia.dateTime = dias[i].date;
+    dia.textContent = fecha(dias[i].date);
+    antes.disabled = i === dias.length - 1;
+    despues.disabled = i === 0;
+  };
+  // Al llegar al último día, el teclado pasa al otro botón
+  antes.onclick = () => { i++; pintar(); if (antes.disabled) despues.focus(); };
+  despues.onclick = () => { i--; pintar(); if (despues.disabled) antes.focus(); };
+  pintar();
+  box.querySelector('.dias').hidden = dias.length < 2;
+  box.hidden = false;
+}).catch(() => {});
+
+// El bot escribe enlaces.json al publicar. Si no existe o falla, la sección no aparece.
+Promise.all([leer('enlaces.json'), marca]).then(([list, cuenta]) => {
+  const box = document.getElementById('posts'), caja = box.querySelector('.avisos');
+  for (const x of list.filter(x => /^https?:[/][/]/.test(x.url)).slice(0, 24)) {
+    const a = el('a', {href: x.url, textContent: x.title}), h = el('h3', {}), p = el('p', {});
+    // Mismo color que la tarjeta: el de casa si la fuente es portuguesa o brasileña, marino si es belga
+    const art = el('article', {className: 'aviso ' + (x.origin === 'be' || (!x.origin && /[.]be$|stib/.test(a.hostname)) ? 'be' : 'pt')});
+    h.append(a);
+    if (x.source) p.append(x.source + ', ');
+    p.append(el('time', {dateTime: x.date, textContent: fecha(x.date)}));
+    art.append(h, p);
+    if (cuenta) art.append(el('a', {className: 'at', href: `https://www.instagram.com/${cuenta.slice(1)}/`, textContent: cuenta}));
+    caja.append(art);
+  }
+  // Se ven los 4 últimos y el resto sale con el botón
+  const old = [...caja.children].slice(4), more = document.getElementById('more');
+  old.forEach(e => e.hidden = true);
+  more.hidden = !old.length;
+  more.onclick = () => { old.forEach(e => e.hidden = false); more.hidden = true; old[0].querySelector('a').focus(); };
+  box.hidden = !caja.children.length;
+}).catch(() => {});
+}
+</script>
+</body>
+</html>

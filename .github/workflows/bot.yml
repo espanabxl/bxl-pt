@@ -1,0 +1,73 @@
+name: Bot
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"   # de reserva: GitHub se salta la mayoría. El ritmo lo marca reloj.yml
+  workflow_dispatch:          # lo usan reloj.yml y el botón para lanzarlo a mano
+
+permissions:
+  contents: write
+  actions: write              # para poner en marcha reloj.yml
+
+concurrency:
+  group: bot
+  cancel-in-progress: false
+
+jobs:
+  mirar:                      # lee "activo" en marca.json: mientras sea false, no se ejecuta nada más
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      activo: ${{ steps.marca.outputs.activo }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - id: marca
+        run: echo "activo=$(jq -r '.activo and .cuenta != ""' marca.json)" >> "$GITHUB_OUTPUT"
+  run:
+    needs: mirar
+    if: needs.mirar.outputs.activo == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main             # lo último: si ha esperado a otro arranque, no parte de datos viejos
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Configurar git
+        run: |
+          git config user.name "avisos-bot"
+          git config user.email "bot@users.noreply.github.com"
+      - name: Ejecutar bot
+        run: python bot.py
+        env:
+          TG_TOKEN: ${{ secrets.TG_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          DEEPL_KEY: ${{ secrets.DEEPL_KEY }}
+          WEIR_KEY: ${{ secrets.WEIR_KEY }}   # solo si se vigilan cuentas de X
+      - name: Programar el siguiente arranque
+        if: always()          # aunque el bot falle, el siguiente arranque queda programado
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          activos=$(gh run list --workflow reloj.yml --limit 20 --json status \
+            --jq '[.[] | select(.status != "completed")] | length')
+          if [ "$activos" = "0" ]; then
+            gh workflow run reloj.yml --ref main
+          else
+            echo "Ya hay un reloj en marcha."
+          fi
