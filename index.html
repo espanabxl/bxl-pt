@@ -32,6 +32,30 @@ a{color:inherit}svg{display:block}
 .pais svg{width:27px;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.75)}
 .pais [aria-pressed=true]{background:#fff;color:var(--casa);border-color:#fff}
 .pais [aria-pressed=true] svg{box-shadow:none}
+/* Sale el animal del país elegido y saluda; el otro se agacha y mira. Sin JavaScript están los dos quietos, como en el logo */
+#aves{overflow:visible;clip-path:inset(-60px -20px 0);cursor:pointer;-webkit-tap-highlight-color:transparent}
+#aves *{transform-box:fill-box}
+.ave{transform-origin:50% 100%;transition:transform .35s ease-in}
+.balao{opacity:0}.balao text{font:800 92px Archivo,sans-serif;font-stretch:80%;fill:var(--casa);text-anchor:middle}
+.balao[data-ave=pt]{transform-origin:0 100%}.balao[data-ave=br]{transform-origin:100% 100%}
+.ave .bico{transform-origin:0 50%}[data-ave=br] .bico{transform-origin:100% 40%}
+.crista{transform-origin:50% 100%}.papo{transform-origin:50% 0}.olho{transform-origin:50% 50%}
+.pupila{transition:transform .3s .3s}
+#aves[data-pais=pt] .ave[data-ave=br],#aves[data-pais=br] .ave[data-ave=pt]{transform:translateY(235px)}
+#aves[data-pais=pt] .ave[data-ave=br] .pupila{transform:translate(-4px,-14px)}
+#aves[data-pais=br] .ave[data-ave=pt] .pupila{transform:translate(4px,-14px)}
+#aves[data-pais=pt] .balao[data-ave=pt],#aves[data-pais=br] .balao[data-ave=br]{opacity:1;animation:balao .4s .55s cubic-bezier(.3,1.7,.5,1) backwards}
+#aves[data-pais=pt] .ave[data-ave=pt],#aves[data-pais=br] .ave[data-ave=br]{animation:salta .95s cubic-bezier(.3,.6,.4,1) backwards}
+#aves[data-pais=pt] .ave[data-ave=pt] .bico{animation:canta .26s .6s 4}
+#aves[data-pais=br] .ave[data-ave=br] .bico{animation:estala .2s .6s 5}
+#aves[data-pais=pt] .crista,#aves[data-pais=pt] .papo{animation:abana .3s .45s 4}
+#aves[data-pais=pt] .ave[data-ave=pt] .olho,#aves[data-pais=br] .ave[data-ave=br] .olho{animation:pisca .22s 1.9s 2}
+@keyframes salta{0%{transform:translateY(540px) scale(.9,1.1)}42%{transform:translateY(-75px) scale(.94,1.05) rotate(-3deg)}62%{transform:translateY(20px) scale(1.07,.93) rotate(2deg)}80%{transform:translateY(-16px) scale(.98,1.02)}100%{transform:none}}
+@keyframes balao{from{opacity:0;transform:scale(.2)}}
+@keyframes canta{50%{transform:scale(1.12,1.75)}}
+@keyframes estala{50%{transform:rotate(13deg)}}
+@keyframes abana{25%{transform:rotate(-9deg)}75%{transform:rotate(9deg)}}
+@keyframes pisca{50%{transform:scaleY(.08)}}
 .panel :focus-visible{outline-color:var(--oro)}
 
 main{padding:26px 18px calc(108px + env(safe-area-inset-bottom))}
@@ -94,7 +118,7 @@ time{white-space:nowrap}
 footer{font-size:15px;max-width:62ch}
 
 @media(hover:hover){.grid a:hover,.aviso:hover{background:var(--h)}.grid a:hover::after,.aviso:hover h3 a::before{transform:translate(3px,-3px)}.panel .ig:hover,.invita .ig:hover{background:#FFDC5E}.pais button:hover{border-color:#fff}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 
 @media(min-width:620px){.grid,.avisos{grid-template-columns:1fr 1fr}.aviso:only-child{grid-column:1/-1}main{padding-left:28px;padding-right:28px}.pt li:first-child{grid-column:1/-1}.tel{flex-direction:row;flex-wrap:wrap;column-gap:44px}.panel{padding-left:28px;padding-right:28px}.be li:last-child:nth-child(odd){grid-column:1/-1}}
 @media(min-width:960px){
@@ -124,7 +148,25 @@ footer{font-size:15px;max-width:62ch}
 </div>
 <h1>Bruxelas em português</h1>
 <a class="ig" hidden>Seguir no Instagram</a>
-<img class="aves" src="marca/aves.svg" alt="" width="872" height="511">
+<!-- El mismo dibujo que marca/aves.svg, por piezas para poder moverlo. Si cambia el logo, hay que cambiarlo también aquí -->
+<svg class="aves" id="aves" viewBox="104 209 872 511" aria-hidden="true">
+<g transform="translate(-6 58)"><g class="ave" data-ave="pt">
+<g class="crista" fill="#D3202E"><circle cx="196" cy="262" r="54"/><circle cx="276" cy="216" r="64"/><circle cx="362" cy="250" r="54"/></g>
+<path fill="#16181D" d="M110 1000V400A158 158 0 0 1 426 400V1000Z"/>
+<path class="bico" fill="#FFCC1F" d="M418 348L528 408L418 468Z"/>
+<path class="papo" fill="#D3202E" d="M352 476A42 42 0 0 1 436 476V540A42 42 0 0 1 352 540Z"/>
+<g class="olho"><circle cx="330" cy="382" r="40" fill="#fff"/><circle class="pupila" cx="340" cy="382" r="20" fill="#16181D"/></g>
+</g></g>
+<g transform="translate(6 58)"><g class="ave" data-ave="br">
+<path fill="#16181D" d="M654 1000V400A158 158 0 0 1 970 400V1000Z"/>
+<path fill="#fff" d="M654 1000V428H736A104 104 0 0 1 840 532V1000Z"/>
+<clipPath id="pico"><path d="M700 292H640C536 292 502 378 520 512C556 446 610 432 700 432Z"/></clipPath>
+<g class="bico" clip-path="url(#pico)"><path fill="#F58A1F" d="M500 280H700V520H500Z"/><path fill="#16181D" d="M500 372L584 456L500 540Z"/></g>
+<g class="olho"><circle cx="762" cy="372" r="58" fill="#17357F"/><circle cx="762" cy="372" r="40" fill="#fff"/><circle class="pupila" cx="752" cy="372" r="20" fill="#16181D"/></g>
+</g></g>
+<g class="balao" data-ave="pt"><path fill="#fff" d="M590 214H930A46 46 0 0 1 976 260V334A46 46 0 0 1 930 380H640L556 424L584 376A46 46 0 0 1 544 334V260A46 46 0 0 1 590 214Z"/><text x="760" y="330">Ora viva!</text></g>
+<g class="balao" data-ave="br"><path fill="#fff" d="M176 214H420A46 46 0 0 1 466 260V334A46 46 0 0 1 430 379L486 424L390 380H176A46 46 0 0 1 130 334V260A46 46 0 0 1 176 214Z"/><text x="298" y="330">E aí!</text></g>
+</svg>
 </header>
 <div>
 <main>
@@ -177,10 +219,12 @@ const el = (tag, props) => Object.assign(document.createElement(tag), props);
 // País elegido: enseña su consulado, pone primero su teléfono de emergencia y cambia las palabras que
 // se dicen distinto en Portugal y en Brasil (data-br). Sin JavaScript se ven los dos consulados.
 const pais = document.querySelector('.pais'), textos = [...document.querySelectorAll('[data-br]')].map(e => [e, e.textContent]);
+const aves = document.getElementById('aves');
 const poner = id => {
   document.documentElement.lang = id === 'br' ? 'pt-BR' : 'pt-PT';
   for (const b of pais.querySelectorAll('button')) b.setAttribute('aria-pressed', b.value === id);
-  for (const s of document.querySelectorAll('[data-pais]')) s.hidden = s.dataset.pais !== id;
+  aves.dataset.pais = id;
+  for (const s of document.querySelectorAll('section[data-pais]')) s.hidden = s.dataset.pais !== id;
   const tel = document.querySelector(`[data-tel=${id}]`);
   tel.parentNode.prepend(tel);
   for (const [e, texto] of textos) e.textContent = id === 'br' ? e.dataset.br : texto;
@@ -199,6 +243,8 @@ pais.onclick = ev => {
   try { localStorage.setItem('pais', b.value); } catch {}
   history.replaceState(null, '', '#' + b.value);
 };
+// Al tocar el animal, vuelve a saltar
+aves.onclick = () => { const id = aves.dataset.pais; delete aves.dataset.pais; aves.getBoundingClientRect(); aves.dataset.pais = id; };
 addEventListener('hashchange', () => delEnlace() && poner(delEnlace()));
 
 const leer = archivo => fetch(archivo + '?t=' + Date.now()).then(r => r.ok ? r.json() : null);
