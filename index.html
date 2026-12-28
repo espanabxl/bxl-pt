@@ -26,7 +26,8 @@ a{color:inherit}svg{display:block}
 .panel h1{font-size:31px;padding-bottom:16px}
 .aves{display:block;width:100%;height:auto}
 .panel .letras,.panel .ig{display:none}
-.pais{grid-column:1/-1;display:flex;gap:8px;margin-bottom:18px}
+.pais{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.pais p{flex:1 0 100%;font-weight:700;font-size:17px;line-height:1.25;text-wrap:balance}
 .pais button{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:9px;min-height:46px;padding:0 14px;font:700 16px Archivo,sans-serif;color:#fff;background:none;border:2px solid rgba(255,255,255,.6);border-radius:99px;cursor:pointer}
 .pais svg{width:27px;flex:none;border-radius:3px;box-shadow:0 0 0 1px rgba(255,255,255,.75)}
 .pais [aria-pressed=true]{background:#fff;color:var(--casa);border-color:#fff}
@@ -116,7 +117,8 @@ footer{font-size:15px;max-width:62ch}
 <body>
 <header class="panel">
 <span class="letras" role="img" aria-label="bxl"></span>
-<div class="pais" role="group" aria-label="País" hidden>
+<div class="pais" role="group" aria-labelledby="indique" hidden>
+<p id="indique">Indique o seu país para ver os links relevantes</p>
 <button type="button" value="pt"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#046A38" d="M0 0H60V40H0"/><path fill="#DA291C" d="M24 0H60V40H24"/></svg>Portugal</button>
 <button type="button" value="br"><svg viewBox="0 0 60 40" aria-hidden="true"><path fill="#009739" d="M0 0H60V40H0"/><path fill="#FEDD00" d="M30 4L55 20L30 36L5 20"/><circle cx="30" cy="20" r="8.6" fill="#012169"/></svg>Brasil</button>
 </div>
@@ -177,7 +179,7 @@ const el = (tag, props) => Object.assign(document.createElement(tag), props);
 const pais = document.querySelector('.pais'), textos = [...document.querySelectorAll('[data-br]')].map(e => [e, e.textContent]);
 const poner = id => {
   document.documentElement.lang = id === 'br' ? 'pt-BR' : 'pt-PT';
-  for (const b of pais.children) b.setAttribute('aria-pressed', b.value === id);
+  for (const b of pais.querySelectorAll('button')) b.setAttribute('aria-pressed', b.value === id);
   for (const s of document.querySelectorAll('[data-pais]')) s.hidden = s.dataset.pais !== id;
   const tel = document.querySelector(`[data-tel=${id}]`);
   tel.parentNode.prepend(tel);
