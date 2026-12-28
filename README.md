@@ -2,8 +2,6 @@
 
 Cuenta de Instagram no oficial para portugueses y brasileños en Bélgica. Está en preparación y apagada: mientras `"activo"` sea `false` en `marca.json`, el bot no lee fuentes, no escribe por Telegram y no publica.
 
-El código sale del bot de [@espana.bxl](https://github.com/espanabxl/espanabxl.github.io), pero funciona aparte, con sus propias claves y su propio bot de Telegram.
-
 ## Qué hace
 
 - Revisa las fuentes de `sources.json` y manda cada novedad a Telegram. Lo que no se descarte en 2 horas se publica solo, en el feed y en las stories.

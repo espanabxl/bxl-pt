@@ -1,5 +1,5 @@
 """
-Bot de avisos en portugués para Bélgica. Sale del de @espana.bxl.
+Bot de avisos en portugués para Bélgica.
 
 Lo que se publica va en portugués. Los mensajes de Telegram y los comentarios, en español.
 El nombre de la cuenta, los colores y el logo están en marca.json y en la carpeta marca/.
