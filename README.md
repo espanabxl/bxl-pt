@@ -24,6 +24,6 @@ El nombre y los colores están en `marca.json`. El logo está en la carpeta `mar
 2. Activar GitHub Pages desde la rama `main`.
 3. Crear el entorno `espera` con un temporizador de 20 minutos (Settings > Environments). Marca el ritmo del bot en `reloj.yml`.
 4. Crear el secreto `CLAVE_SECRETOS`, una clave de GitHub limitada a este repositorio con el permiso Secrets de lectura y escritura. La usa `renovar-token.yml` para renovar `IG_TOKEN` cada lunes.
-5. Poner el nombre de la cuenta y `"activo": true` en `marca.json`, y lanzar `bot.yml` a mano.
+5. Confirmar el nombre de la cuenta (ahora es provisional), poner `"activo": true` en `marca.json` y lanzar `bot.yml` a mano.
 
 La primera vez, el bot memoriza lo que ya hay en cada web sin proponerlo. Solo la STIB propone sus avisos vigentes desde el principio.

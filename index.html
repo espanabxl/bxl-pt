@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Avisos em português em Bruxelas</title>
+<title>Bruxelas em português</title>
 <meta name="theme-color" content="#0B7A45">
 <link rel="icon" href="marca/icono.svg">
 <meta name="description" content="Sites oficiais e notícias para portugueses e brasileiros na Bélgica.">
@@ -109,7 +109,7 @@ footer{font-size:15px;max-width:62ch}
 <header class="panel">
 <span class="logo"><img src="marca/simbolo.svg" alt="bxl" width="84"></span>
 <div class="til" aria-hidden="true"></div>
-<h1>Avisos em português em Bruxelas</h1>
+<h1>Bruxelas em português</h1>
 <a class="ig" hidden>Seguir no Instagram</a>
 </header>
 <div>
@@ -157,12 +157,12 @@ const el = (tag, props) => Object.assign(document.createElement(tag), props);
 const leer = archivo => fetch(archivo + '?t=' + Date.now()).then(r => r.ok ? r.json() : null);
 const todos = sel => document.querySelectorAll(sel);
 
-// El nombre de la cuenta y los colores salen de marca.json. Sin nombre no aparece nada de Instagram
+// El nombre de la cuenta y los colores salen de marca.json. Hasta que "activo" sea true no aparece nada de Instagram
 const marca = leer('marca.json').catch(() => null).then(m => {
   if (!m) return '';
   const raiz = document.documentElement.style;
   for (const [v, c] of [['--casa', m.color_casa], ['--marino', m.color_belgica], ['--oro', m.color_acento]]) raiz.setProperty(v, c);
-  if (!m.cuenta) return '';
+  if (!m.activo || !m.cuenta) return '';
   document.querySelector('[name=robots]').remove();
   for (const a of todos('a.ig')) a.href = `https://www.instagram.com/${m.cuenta.slice(1)}/`;
   for (const s of todos('.conta')) s.textContent = m.cuenta;
